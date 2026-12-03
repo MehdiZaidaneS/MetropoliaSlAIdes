@@ -1,0 +1,366 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #f5f6fc;
+    --surface: #ffffff;
+    --primary: #7257e8;
+    --primary-dark: #5b42ce;
+    --text: #20213a;
+    --muted: #777b91;
+    --border: #e8e9f1;
+    --success: #16a579;
+    --danger: #e65368;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-tag {
+    background: #f0edff;
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: min(900px, 90%);
+    margin: 65px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--surface);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(32, 33, 58, 0.045);
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* UPLOAD AREA */
+
+.upload-area {
+    border: 2px dashed #d9d4f7;
+    border-radius: 16px;
+    background: #faf9ff;
+    padding: 38px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-bottom: 25px;
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: #f3f0ff;
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.upload-area input {
+    margin-top: 18px;
+    max-width: 100%;
+}
+
+/* FORM */
+
+.form-group {
+    margin-top: 50px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+}
+
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(114, 87, 232, 0.12);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(114, 87, 232, 0.25);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* QUIZ */
+
+.question {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    transition: 0.2s ease;
+}
+
+.question:hover {
+    border-color: #c9c0f5;
+}
+
+.question h2 {
+    font-size: 13px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.question h3 {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.question label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.question label:hover {
+    background: #f7f5ff;
+    border-color: var(--primary);
+}
+
+.question input[type="radio"] {
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+}
+
+.question textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+    outline: none;
+}
+
+.question textarea:focus {
+    border-color: var(--primary);
+}
+
+/* RESULTS */
+
+.result-score {
+    text-align: center;
+    padding: 35px;
+    background: linear-gradient(135deg, #7257e8, #9276f7);
+    color: white;
+    border-radius: 18px;
+    margin-bottom: 28px;
+}
+
+.result-score h1 {
+    font-size: 55px;
+    margin: 10px 0;
+}
+
+.result-item {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.correct {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.incorrect {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.explanation {
+    background: #f7f6fc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ALERTS */
+
+.error {
+    background: #fff0f1;
+    color: var(--danger);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.demo-notice {
+    background: #f0edff;
+    color: var(--primary-dark);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .container {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .question {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}

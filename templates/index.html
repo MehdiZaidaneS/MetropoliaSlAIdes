@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Slide2Quiz</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MetropoliaSl<span>AI</span>des</div>
+        <div class="nav-tag">✦ AI POWERED</div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Learn smarter with <span>AI.</span></h1>
+            <p>
+                Transform your lecture slides into personalized quizzes.
+                Upload your PDF and let AI do the rest.
+            </p>
+        </section>
+
+        <section class="card">
+
+            <h2>Create your quiz</h2>
+            <p class="card-description">
+                Upload your lecture material and customize your quiz.
+            </p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                <label class="upload-area" for="file">
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+                </label>
+
+                <div class="form-group">
+                    <label for="num_questions">Number of questions</label>
+                    <select id="num_questions" name="num_questions">
+                        <option value="5">5 questions</option>
+                        <option value="10" selected>10 questions</option>
+                        <option value="15">15 questions</option>
+                        <option value="20">20 questions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" name="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">
+                    ✦ Generate my quiz
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Slide2Quiz · AI-powered learning
+    </footer>
+
+</body>
+</html>
+
+</html>

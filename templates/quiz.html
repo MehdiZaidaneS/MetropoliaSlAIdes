@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Your Quiz - Slide2Quiz</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Slide<span>2</span>Quiz</div>
+        <div class="nav-tag">YOUR QUIZ</div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Test your <span>knowledge.</span></h1>
+            <p>Generated from: {{ filename }}</p>
+            <p>{{ quiz.questions|length }} questions</p>
+        </section>
+
+        <form action="/submit" method="POST">
+
+            {% for question in quiz.questions %}
+
+                {% set question_index = loop.index0 %}
+
+                <div class="question">
+
+                    <h2>Question {{ loop.index }} · {{ question.type.replace("_", " ") }}</h2>
+
+                    <h3>{{ question.question }}</h3>
+
+                    {% if question.type == "multiple_choice" or question.type == "true_false" %}
+
+                        {% for option in question.options %}
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="question_{{ question_index }}"
+                                    value="{{ option }}"
+                                    required
+                                >
+                                {{ option }}
+                            </label>
+                        {% endfor %}
+
+                    {% elif question.type == "short_answer" %}
+
+                        <textarea
+                            name="question_{{ question_index }}"
+                            rows="3"
+                            placeholder="Write your answer here..."
+                            required
+                        ></textarea>
+
+                    {% endif %}
+
+                    {% if question.slide_reference %}
+                        <p style="color: #777b91; font-size: 13px; margin-top: 15px;">
+                            📖 Source: PDF page {{ question.slide_reference }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn">
+                Submit my answers →
+            </button>
+
+        </form>
+
+    </main>
+
+    <footer class="footer">
+        Slide2Quiz · AI-powered learning
+    </footer>
+
+</body>
+</html>
+</html>
